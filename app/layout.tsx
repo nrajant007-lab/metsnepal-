@@ -1,3 +1,4 @@
+import MetaPixel from '@/components/meta-pixel';
 import type { Metadata } from "next";
 import "./globals.css";
 import { Header, Footer } from '@/components/storefront';
@@ -29,6 +30,6 @@ export default async function RootLayout({ children, }: Readonly<{
         console.error('Company settings temporarily unavailable');
     }
     return (<html lang="en">
-      <body className="antialiased"><CompanyProvider value={companyFromContent(content)}><a href="#main" className="sr-only focus:not-sr-only">Skip to content</a><Header />{content.promotion && <div className="notice" style={{ borderRadius: 0, textAlign: 'center' }}>{content.promotion}</div>}<main id="main">{children}</main><Footer categoryData={categories}/><Toaster /></CompanyProvider></body>
+      <body className="antialiased"><MetaPixel /><CompanyProvider value={companyFromContent(content)}><a href="#main" className="sr-only focus:not-sr-only">Skip to content</a><Header />{content.promotion && <div className="notice" style={{ borderRadius: 0, textAlign: 'center' }}>{content.promotion}</div>}<main id="main">{children}</main><Footer categoryData={categories}/><Toaster /></CompanyProvider></body>
     </html>);
 }
