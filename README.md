@@ -117,7 +117,7 @@ Do not represent this private review as a fully verified public commercial launc
 
 ## FormSubmit email notifications
 
-Contact inquiries, quotations, service requests, orders and submitted reviews are saved in the database and forwarded server-side to metsnepal.services@gmail.com through FormSubmit. Set FORM_SUBMIT_RECIPIENT to override the recipient; no API key is required. The default recipient is the company email in lib/catalog.ts.
+Contact inquiries, quotations, service requests, orders and submitted reviews are saved in the database and forwarded server-side to info@metsnepal.com through FormSubmit. Set FORM_SUBMIT_RECIPIENT to override the recipient; no API key is required. The default recipient is the company email in lib/catalog.ts.
 
 Activate the inbox by opening FormSubmit's confirmation email after the first submission. Until activation, notifications are marked activation_required. Provider acceptance is marked accepted; this means FormSubmit accepted the notification, not verified inbox delivery. Failed notifications do not erase the saved request. Administrators can see the email status and use Retry email after activation or a delivery failure. Repeating a customer's submission with the same idempotency key does not send a duplicate email. An interrupted sending status requires administrator investigation before retrying, to avoid an uncertain duplicate.
 
@@ -127,7 +127,7 @@ Setup verification: the labeled contact test 2706482b-af36-462d-9021-e852bbf122a
 
 ## Contact email activation
 
-Contact, quotation and service forms send to `metsnepal.services@gmail.com` using native FormSubmit POST, default CAPTCHA, table email formatting and the visitor email as Reply-To. Successful submissions return to `https://portfolio.metsnepal.com/thank-you`.
+Contact, quotation and service forms send to `info@metsnepal.com` using native FormSubmit POST, default CAPTCHA, table email formatting and the visitor email as Reply-To. Successful submissions return to `https://portfolio.metsnepal.com/thank-you`.
 
 After deployment, submit the contact form once and confirm the FormSubmit activation email in Gmail (check Spam) if requested. Submit again to verify receipt and Reply-To. Direct email submissions are not saved to the database or admin dashboard.
 

@@ -1,4 +1,4 @@
-export const company = { name: 'Multi Equipment Trade and Services Pvt. Ltd.', address: 'Chakupat-10, Lalitpur, Nepal', phone: '01-5268736', call: '+97715268736', whatsapp: '9779841449957', email: 'metsnepal.services@gmail.com', gpoBox: '8975', epc: '5222' };
+export const company = { name: 'Multi Equipment Trade and Services Pvt. Ltd.', address: 'Chakupat-10, Lalitpur, Nepal', phone: '01-5268736', call: '+97715268736', whatsapp: '9779841449957', email: 'info@metsnepal.com', gpoBox: '8975', epc: '5222' };
 export const siteOrigin = 'https://multi-equipment-nepal.whole-hill-4202.chatgpt.site';
 export const wa = (message = 'Hello Multi Equipment Trade and Services, I would like to make an inquiry.') => `https://wa.me/${company.whatsapp}?text=${encodeURIComponent(message)}`;
 export const productWa = (name: string) => wa(`Hello Multi Equipment Trade and Services, I am interested in ${name}. Please provide price and availability.`);
