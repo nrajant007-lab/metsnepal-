@@ -23,7 +23,18 @@ export default function RequestForm({ kind, product = '', productId = '', onDone
     const [busy, setBusy] = useState(false), [error, setError] = useState(''), [done, setDone] = useState(false), [notification, setNotification] = useState(''), [key] = useState(() => crypto.randomUUID());
     const emailForm = kind !== 'review';
     const formTitle = { quote: 'Quotation request', service: 'Service request', contact: 'Contact inquiry', review: 'Review' }[kind];
-    const submit = async (e: React.FormEvent<HTMLFormElement>) => { if (emailForm) { if (kind === 'quote') trackMetaEvent('QuoteFormSubmit'); return; } e.preventDefault(); setBusy(true); setError(''); const form = e.currentTarget; const values: any = Object.fromEntries(new FormData(form)); if (kind === 'review')
+    const submit = async (e: React.FormEvent<HTMLFormElement>) => { if (emailForm) {
+        if (kind !== 'quote') return;
+        e.preventDefault();
+        if (busy) return;
+        const form = e.currentTarget;
+        if (!form.reportValidity()) return;
+        setBusy(true);
+        trackMetaEvent('QuoteFormSubmit');
+        // Allow the browser Pixel request to start before navigating to FormSubmit.
+        window.setTimeout(() => HTMLFormElement.prototype.submit.call(form), 500);
+        return;
+    } e.preventDefault(); setBusy(true); setError(''); const form = e.currentTarget; const values: any = Object.fromEntries(new FormData(form)); if (kind === 'review')
         values.productId = productId; try {
         const response = await fetch('/api/submit/' + kind, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Idempotency-Key': key }, body: JSON.stringify(values) });
         const data: any = await response.json();

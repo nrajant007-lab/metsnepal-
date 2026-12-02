@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
-import { trackMetaEvent } from '@/lib/meta-events';
+import { trackMetaEvent, flushMetaEvents } from '@/lib/meta-events';
 
 export default function MetaPixel() {
     const pathname = usePathname();
@@ -18,6 +18,7 @@ export default function MetaPixel() {
             document.head.appendChild(loader);
         }
         pixelWindow.fbq?.('track', 'PageView');
+        flushMetaEvents();
         previousPath.current = pathname;
     }, [pathname]);
 
