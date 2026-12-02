@@ -30,9 +30,31 @@ export default function RequestForm({ kind, product = '', productId = '', onDone
         const form = e.currentTarget;
         if (!form.reportValidity()) return;
         setBusy(true);
+        setError('');
         trackMetaEvent('QuoteFormSubmit');
-        // Allow the browser Pixel request to start before navigating to FormSubmit.
-        window.setTimeout(() => HTMLFormElement.prototype.submit.call(form), 500);
+        try {
+            const fields = Object.fromEntries(new FormData(form));
+            delete fields._next;
+            const response = await fetch('https://formsubmit.co/ajax/' + company.email, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                body: JSON.stringify({ ...fields, _url: window.location.origin + '/request-quote' }),
+                signal: AbortSignal.timeout(20000)
+            });
+            let result: { success?: boolean | string; message?: string } = {};
+            try { result = await response.json(); } catch { /* Provider can return an HTML error page. */ }
+            if (/activat|verify.*email|confirm.*email/i.test(result.message || '')) {
+                throw new Error('Our quotation email service is awaiting activation. Please call or WhatsApp our team. Your details remain here.');
+            }
+            if (!response.ok || !(result.success === true || result.success === 'true')) {
+                throw new Error('Our email service could not accept your request. Your details remain here. Please retry later, or contact us by phone or WhatsApp.');
+            }
+            setDone(true);
+            onDone?.();
+        } catch (error) {
+            setError(error instanceof Error && !['TypeError', 'TimeoutError', 'AbortError'].includes(error.name)
+                ? error.message : 'Our email service is temporarily unreachable. Your details remain here. Please retry later, or contact us by phone or WhatsApp.');
+        } finally { setBusy(false); }
         return;
     } e.preventDefault(); setBusy(true); setError(''); const form = e.currentTarget; const values: any = Object.fromEntries(new FormData(form)); if (kind === 'review')
         values.productId = productId; try {
