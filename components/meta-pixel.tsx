@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
+import { trackMetaEvent } from '@/lib/meta-events';
 
 export default function MetaPixel() {
     const pathname = usePathname();
@@ -19,6 +20,19 @@ export default function MetaPixel() {
         pixelWindow.fbq?.('track', 'PageView');
         previousPath.current = pathname;
     }, [pathname]);
+
+    useEffect(() => {
+        const click = (event: MouseEvent) => {
+            const anchor = event.target instanceof Element ? event.target.closest('a[href]') : null;
+            if (!anchor) return;
+            try {
+                const url = new URL(anchor.getAttribute('href') || '', window.location.href);
+                if (['wa.me', 'api.whatsapp.com', 'web.whatsapp.com'].includes(url.hostname) || url.protocol === 'whatsapp:') trackMetaEvent('WhatsAppClick');
+            } catch { /* Ignore invalid links. */ }
+        };
+        document.addEventListener('click', click, true);
+        return () => document.removeEventListener('click', click, true);
+    }, []);
 
     return <noscript><img height="1" width="1" style={{ display: 'none' }} alt="" src="https://www.facebook.com/tr?id=1698575381877675&ev=PageView&noscript=1" /></noscript>;
 }
