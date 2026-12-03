@@ -12,6 +12,7 @@ type Field = {
     required?: boolean;
     wide?: boolean;
 };
+const contactTypes = ["Contact Inquiry", "Appointment"] as const;
 const shared: Field[] = [{ name: 'name', label: 'Full name', required: true }, { name: 'phone', label: 'Phone number', type: 'tel', required: true }, { name: 'email', label: 'Email', type: 'email' }];
 const fields: Record<string, Field[]> = { quote: [shared[0], { name: 'organization', label: 'Company / Hospital / Organization' }, shared[1], shared[2], { name: 'product', label: 'Product', required: true }, { name: 'quantity', label: 'Quantity', type: 'number', required: true }, { name: 'message', label: 'Message', type: 'textarea', wide: true }], service: [...shared, { name: 'equipment', label: 'Equipment name', required: true }, { name: 'brand', label: 'Brand' }, { name: 'model', label: 'Model' }, { name: 'serial', label: 'Serial number' }, { name: 'date', label: 'Preferred service date', type: 'date' }, { name: 'problem', label: 'Problem description', type: 'textarea', required: true, wide: true }, { name: 'address', label: 'Address', required: true, wide: true }], contact: [...shared, { name: 'subject', label: 'Product / Service / Subject', required: true }, { name: 'message', label: 'How can we help?', type: 'textarea', required: true, wide: true }], review: [{ name: 'name', label: 'Name', required: true }, { name: 'rating', label: 'Rating (1–5)', type: 'number', required: true }, { name: 'review', label: 'Review', type: 'textarea', required: true, wide: true }] };
 export default function RequestForm({ kind, product = '', productId = '', onDone }: {
@@ -21,8 +22,9 @@ export default function RequestForm({ kind, product = '', productId = '', onDone
     onDone?: () => void;
 }) {
     const [busy, setBusy] = useState(false), [error, setError] = useState(''), [done, setDone] = useState(false), [notification, setNotification] = useState(''), [key] = useState(() => crypto.randomUUID());
+    const [contactType, setContactType] = useState<(typeof contactTypes)[number]>(contactTypes[0]);
     const emailForm = kind !== 'review';
-    const formTitle = { quote: 'Quotation request', service: 'Service request', contact: 'Contact inquiry', review: 'Review' }[kind];
+    const formTitle = { quote: 'Quotation request', service: 'Service request', contact: contactType, review: 'Review' }[kind];
     const submit = async (e: React.FormEvent<HTMLFormElement>) => { if (emailForm) {
         if (kind !== 'quote') return;
         e.preventDefault();
@@ -74,7 +76,18 @@ export default function RequestForm({ kind, product = '', productId = '', onDone
     } };
     if (done)
         return <div className="form-success" role="status"><CheckCircle2 size={32}/><h2 style={{ fontSize: 25, marginTop: 16 }}>Thank you.</h2><p>{kind === 'review' ? 'Your review has been submitted for approval.' : 'Our team will contact you shortly.'}</p>{notification && <p>{notification}</p>}<Link className="btn outline" href="/products">Continue browsing</Link></div>;
-    return <form action={emailForm ? `https://formsubmit.co/${company.email}` : undefined} method="POST" onSubmit={submit} className="form-grid">{emailForm && <><input type="hidden" name="_subject" value={`METS Nepal — ${formTitle}`}/><input type="hidden" name="_template" value="table"/><input type="hidden" name="_next" value="https://www.metsnepal.com/thank-you"/><input type="hidden" name="form_type" value={formTitle}/></>}{fields[kind].map(f => <label key={f.name} className={'field ' + (f.wide ? 'wide' : '')}>{f.label}{f.required ? ' *' : ''}{f.type === 'textarea' ? <textarea name={f.name} required={f.required} maxLength={3000}/> : <input name={f.name} type={f.type || 'text'} required={f.required} defaultValue={f.name === 'product' ? product : f.name === 'quantity' ? '1' : undefined} min={f.type === 'number' ? 1 : f.type === 'date' ? new Date().toISOString().slice(0, 10) : undefined} max={f.name === 'rating' ? 5 : f.name === 'quantity' ? 100 : undefined} maxLength={f.type === 'number' ? undefined : 254} autoComplete={f.name === 'name' ? 'name' : f.name === 'phone' ? 'tel' : f.name === 'email' ? 'email' : undefined}/>}</label>)}<div className="hide-field" aria-hidden="true"><label>Website<input name={emailForm ? "_honey" : "website"} tabIndex={-1} autoComplete="off"/></label></div><div className="field wide"><p style={{ fontSize: 12, marginBottom: 4 }}>{emailForm ? "Your inquiry is sent through FormSubmit to info@metsnepal.com. Complete the spam check after submitting. Enter your email so our team can reply directly." : "Reviews are submitted for approval."} Please avoid sharing patient records or sensitive medical information. See our <Link className="text-link" href="/privacy-policy">Privacy Policy</Link>.</p>{error && <p className="form-error" role="alert">{error}</p>}<button className="btn" disabled={busy} style={{ justifySelf: 'start' }}>{busy ? 'Submitting…' : { quote: 'Request a Quote', service: 'Request Service', contact: 'Send Inquiry', review: 'Submit Review' }[kind]}</button></div></form>;
+    return <form action={emailForm ? `https://formsubmit.co/${company.email}` : undefined} method="POST" onSubmit={submit} className="form-grid">{emailForm && <><input type="hidden" name="_subject" value={`METS Nepal — ${formTitle}`}/><input type="hidden" name="_template" value="table"/><input type="hidden" name="_next" value="https://www.metsnepal.com/thank-you"/></>}{kind === 'contact' ? (
+        <label className="field wide">
+            Request type
+            <select name="form_type" value={contactType} onChange={(event) => {
+                const selectedType = contactTypes.find((type) => type === event.currentTarget.value);
+                if (selectedType) setContactType(selectedType);
+            }}>
+                {contactTypes.map((type) => <option key={type} value={type}>{type}</option>)}
+            </select>
+        </label>
+    ) : emailForm && <input type="hidden" name="form_type" value={formTitle}/>}
+    {fields[kind].map(f => <label key={f.name} className={'field ' + (f.wide ? 'wide' : '')}>{f.label}{f.required ? ' *' : ''}{f.type === 'textarea' ? <textarea name={f.name} required={f.required} maxLength={3000}/> : <input name={f.name} type={f.type || 'text'} required={f.required} defaultValue={f.name === 'product' ? product : f.name === 'quantity' ? '1' : undefined} min={f.type === 'number' ? 1 : f.type === 'date' ? new Date().toISOString().slice(0, 10) : undefined} max={f.name === 'rating' ? 5 : f.name === 'quantity' ? 100 : undefined} maxLength={f.type === 'number' ? undefined : 254} autoComplete={f.name === 'name' ? 'name' : f.name === 'phone' ? 'tel' : f.name === 'email' ? 'email' : undefined}/>}</label>)}<div className="hide-field" aria-hidden="true"><label>Website<input name={emailForm ? "_honey" : "website"} tabIndex={-1} autoComplete="off"/></label></div><div className="field wide"><p style={{ fontSize: 12, marginBottom: 4 }}>{emailForm ? "Your inquiry is sent through FormSubmit to info@metsnepal.com. Complete the spam check after submitting. Enter your email so our team can reply directly." : "Reviews are submitted for approval."} Please avoid sharing patient records or sensitive medical information. See our <Link className="text-link" href="/privacy-policy">Privacy Policy</Link>.</p>{error && <p className="form-error" role="alert">{error}</p>}<button className="btn" disabled={busy} style={{ justifySelf: 'start' }}>{busy ? 'Submitting…' : { quote: 'Request a Quote', service: 'Request Service', contact: 'Send Request', review: 'Submit Review' }[kind]}</button></div></form>;
 }
 export function ContactAside({ hours }: {
     hours?: string;
