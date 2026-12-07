@@ -33,11 +33,11 @@ export default function RequestForm({ kind, product = '', productId = '', onDone
         if (!form.reportValidity()) return;
         setBusy(true);
         setError('');
-        trackMetaEvent('QuoteFormSubmit');
+        if (kind === 'quote') trackMetaEvent('QuoteFormSubmit');
         try {
             const fields = Object.fromEntries(new FormData(form));
             delete fields._next;
-            const response = await fetch('/api/quotation', {
+            const response = await fetch(kind === 'quote' ? '/api/quotation' : '/api/email/' + kind, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'Idempotency-Key': key },
                 body: JSON.stringify({ ...fields, website: fields._honey || '' }),
@@ -73,7 +73,7 @@ export default function RequestForm({ kind, product = '', productId = '', onDone
     } };
     if (done)
         return <div className="form-success" role="status"><CheckCircle2 size={32}/><h2 style={{ fontSize: 25, marginTop: 16 }}>Thank you.</h2><p>{kind === 'review' ? 'Your review has been submitted for approval.' : 'Our team will contact you shortly.'}</p>{notification && <p>{notification}</p>}<Link className="btn outline" href="/products">Continue browsing</Link></div>;
-    return <form action={emailForm && kind !== 'quote' ? `https://formsubmit.co/${company.email}` : undefined} method="POST" onSubmit={submit} className="form-grid">{emailForm && <><input type="hidden" name="_subject" value={`METS Nepal — ${formTitle}`}/><input type="hidden" name="_template" value="table"/><input type="hidden" name="_next" value="https://www.metsnepal.com/thank-you"/></>}{kind === 'contact' ? (
+    return <form action={undefined} method="POST" onSubmit={submit} className="form-grid">{emailForm && <><input type="hidden" name="_subject" value={`METS Nepal — ${formTitle}`}/><input type="hidden" name="_template" value="table"/><input type="hidden" name="_next" value="https://www.metsnepal.com/thank-you"/></>}{kind === 'contact' ? (
         <label className="field wide">
             Request type
             <select name="form_type" value={contactType} onChange={(event) => {
@@ -84,7 +84,7 @@ export default function RequestForm({ kind, product = '', productId = '', onDone
             </select>
         </label>
     ) : emailForm && <input type="hidden" name="form_type" value={formTitle}/>}
-    {fields[kind].map(f => <label key={f.name} className={'field ' + (f.wide ? 'wide' : '')}>{f.label}{f.required ? ' *' : ''}{f.type === 'textarea' ? <textarea name={f.name} required={f.required} maxLength={3000}/> : <input name={f.name} type={f.type || 'text'} required={f.required} defaultValue={f.name === 'product' ? product : f.name === 'quantity' ? '1' : undefined} min={f.type === 'number' ? 1 : f.type === 'date' ? new Date().toISOString().slice(0, 10) : undefined} max={f.name === 'rating' ? 5 : f.name === 'quantity' ? 100 : undefined} maxLength={f.type === 'number' ? undefined : 254} autoComplete={f.name === 'name' ? 'name' : f.name === 'phone' ? 'tel' : f.name === 'email' ? 'email' : undefined}/>}</label>)}<div className="hide-field" aria-hidden="true"><label>Website<input name={emailForm ? "_honey" : "website"} tabIndex={-1} autoComplete="off"/></label></div><div className="field wide"><p style={{ fontSize: 12, marginBottom: 4 }}>{kind === 'quote' ? "Your quotation is emailed securely to info@metsnepal.com. Enter your email so our team can reply directly." : emailForm ? "Your inquiry is sent through FormSubmit to info@metsnepal.com. Complete the spam check after submitting. Enter your email so our team can reply directly." : "Reviews are submitted for approval."} Please avoid sharing patient records or sensitive medical information. See our <Link className="text-link" href="/privacy-policy">Privacy Policy</Link>.</p>{error && <p className="form-error" role="alert">{error}</p>}<button className="btn" disabled={busy} style={{ justifySelf: 'start' }}>{busy ? 'Submitting…' : { quote: 'Request a Quote', service: 'Request Service', contact: 'Send Request', review: 'Submit Review' }[kind]}</button></div></form>;
+    {fields[kind].map(f => <label key={f.name} className={'field ' + (f.wide ? 'wide' : '')}>{f.label}{f.required ? ' *' : ''}{f.type === 'textarea' ? <textarea name={f.name} required={f.required} maxLength={3000}/> : <input name={f.name} type={f.type || 'text'} required={f.required} defaultValue={f.name === 'product' ? product : f.name === 'quantity' ? '1' : undefined} min={f.type === 'number' ? 1 : f.type === 'date' ? new Date().toISOString().slice(0, 10) : undefined} max={f.name === 'rating' ? 5 : f.name === 'quantity' ? 100 : undefined} maxLength={f.type === 'number' ? undefined : 254} autoComplete={f.name === 'name' ? 'name' : f.name === 'phone' ? 'tel' : f.name === 'email' ? 'email' : undefined}/>}</label>)}<div className="hide-field" aria-hidden="true"><label>Website<input name={emailForm ? "_honey" : "website"} tabIndex={-1} autoComplete="off"/></label></div><div className="field wide"><p style={{ fontSize: 12, marginBottom: 4 }}>{kind === 'quote' ? "Your quotation is emailed securely to info@metsnepal.com. Enter your email so our team can reply directly." : emailForm ? "Your request is emailed securely to info@metsnepal.com. Enter your email so our team can reply directly." : "Reviews are submitted for approval."} Please avoid sharing patient records or sensitive medical information. See our <Link className="text-link" href="/privacy-policy">Privacy Policy</Link>.</p>{error && <p className="form-error" role="alert">{error}</p>}<button className="btn" disabled={busy} style={{ justifySelf: 'start' }}>{busy ? 'Submitting…' : { quote: 'Request a Quote', service: 'Request Service', contact: 'Send Request', review: 'Submit Review' }[kind]}</button></div></form>;
 }
 export function ContactAside({ hours }: {
     hours?: string;
