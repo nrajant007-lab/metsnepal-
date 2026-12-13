@@ -17,5 +17,7 @@ articles[0]=entry;assert.equal(blog.getArticle(entry.slug).title,entry.title);as
 articles[0]={...entry,noindex:true};assert.equal(blog.getArticleSitemap().length,0);assert.ok(blog.getArticle(entry.slug));
 articles[0]={...entry,canonicalUrl:'https://example.com/original'};assert.equal(blog.getArticleSitemap().length,0);
 assert.throws(()=>blog.parseArticles([entry,entry]));assert.throws(()=>blog.parseArticles([{...entry,featuredImage:''}]));assert.throws(()=>blog.parseArticles([{...entry,publishedAt:'2026-02-30'}]));assert.throws(()=>blog.parseArticles([{...entry,content:[{type:'html',text:'<script>'}]}]));
+assert.throws(()=>blog.parseArticles([{...entry,content:[{type:'paragraph',text:'Unsafe',links:[{text:'Unsafe',href:'javascript:alert(1)'}]}]}]));
+assert.throws(()=>blog.parseArticles([{...entry,content:[{type:'heading',text:'Invalid level',level:4}]}]));
 assert.equal(blog.articleCanonical(entry),'https://www.metsnepal.com/blog/test-article');assert.equal(blog.formatArticleDate('2026-12-13'),'13 December 2026');
 console.log('Passed: empty state data, drafts, scheduling, publication, canonical URLs, noindex exclusions, duplicate slugs, required images, dates and safe content blocks.');

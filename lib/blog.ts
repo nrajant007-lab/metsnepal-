@@ -5,8 +5,8 @@ const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 const date = z.string().refine(value => /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value)) && new Date(value).toISOString().slice(0,10) === value, 'Use a real YYYY-MM-DD date');
 const image = z.string().refine(value => /^\/(?!\/)[^\\]*$/.test(value) || /^https:\/\//.test(value), 'Use a local image path or HTTPS URL');
 const block = z.discriminatedUnion('type', [
- z.object({type:z.literal('paragraph'),text:z.string().min(1)}),
- z.object({type:z.literal('heading'),text:z.string().min(1)}),
+ z.object({type:z.literal('paragraph'),text:z.string().min(1),links:z.array(z.object({text:z.string().min(1),href:z.string().refine(value=>/^\/(?!\/)/.test(value)||/^https:\/\//.test(value),'Use a local path or HTTPS URL')})).optional()}),
+ z.object({type:z.literal('heading'),text:z.string().min(1),level:z.union([z.literal(2),z.literal(3)]).optional()}),
  z.object({type:z.literal('list'),items:z.array(z.string().min(1)).min(1)}),
  z.object({type:z.literal('image'),src:image,alt:z.string().min(1),caption:z.string().optional()}),
 ]);

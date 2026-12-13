@@ -25,7 +25,7 @@ content is an array of safe blocks:
     { "type": "list", "items": ["First point", "Second point"] }
     { "type": "image", "src": "/images/blog/photo.webp", "alt": "Description", "caption": "Optional caption" }
 
-No raw HTML, scripts, or executable MDX is used. All text is rendered safely by React. Heading blocks render as H2; the article title is the only H1.
+No raw HTML, scripts, or executable MDX is used. All text is rendered safely by React. Heading blocks default to H2; add "level": 3 for a subsection or FAQ question. The article title is the only H1. Paragraph blocks may include a links array of {"text":"Visible phrase","href":"/contact"} entries to link matching phrases; only local paths and HTTPS URLs are accepted.
 
 Set individual seoTitle and seoDescription (empty/missing values fall back to the title/excerpt). The canonical URL defaults to https://www.metsnepal.com/blog/[slug]. Only supply canonicalUrl if a different HTTPS canonical is intentionally required; externally canonicalized articles are omitted from the sitemap. Set noindex:true to exclude an article from search indexing and the sitemap. Published noindex articles remain viewable.
 

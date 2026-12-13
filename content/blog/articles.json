@@ -119,5 +119,302 @@
     ],
     "featuredImageFit": "contain",
     "authorType": "Organization"
+  },
+  {
+    "slug": "oxygen-concentrator-care-guide-for-patients-nepal",
+    "title": "Oxygen Concentrator Servicing and Maintenance in Nepal: A Practical Guide for Patients",
+    "excerpt": "A practical guide for patients using oxygen concentrators in Nepal: understand routine care, filters, warning alarms and how to arrange servicing support.",
+    "author": "Nirajan Tandukar",
+    "authorType": "Person",
+    "publishedAt": "2026-12-13",
+    "published": true,
+    "noindex": false,
+    "featuredImage": "/images/blog/airsep-visionaire-oxygen-concentrator.jpg",
+    "featuredImageFit": "contain",
+    "imageAlt": "AirSep VisionAire oxygen concentrator",
+    "seoTitle": "Oxygen Concentrator Care for Patients in Nepal | METS",
+    "seoDescription": "Using an oxygen concentrator in Nepal? Learn about routine care, filter compatibility, warning alarms and arranging servicing with this practical patient guide.",
+    "content": [
+      {
+        "type": "paragraph",
+        "text": "When you use an oxygen concentrator at home, an unfamiliar alarm or a question about cleaning can be worrying. You may wonder whether the machine needs servicing, whether a filter should be replaced, or whom to contact for help."
+      },
+      {
+        "type": "paragraph",
+        "text": "Oxygen concentrator servicing and maintenance in Nepal starts with knowing your own machine. Care requirements differ by brand and model, so advice for another concentrator may not apply to yours."
+      },
+      {
+        "type": "paragraph",
+        "text": "This guide explains how to approach routine care, recognise when technical help is needed, and prepare for a service request. Always follow your device’s user manual and your healthcare professional’s oxygen prescription."
+      },
+      {
+        "type": "heading",
+        "text": "Understand routine care and technical servicing",
+        "level": 2
+      },
+      {
+        "type": "paragraph",
+        "text": "Routine care includes tasks the manufacturer allows a patient or caregiver to perform. Technical servicing involves assessing or repairing the equipment."
+      },
+      {
+        "type": "paragraph",
+        "text": "For example, your manual may explain how to clean the outside of the machine. That does not mean you should remove the cabinet or inspect internal components."
+      },
+      {
+        "type": "paragraph",
+        "text": "CAIRE’s VisionAire instructions specify that only the equipment provider or a qualified service technician should remove the covers or service the device. Check the instructions for your particular model before attempting maintenance. CAIRE VisionAire user manual",
+        "links": [
+          {
+            "text": "CAIRE VisionAire user manual",
+            "href": "https://files.caireinc.com/Manuals/MN165-1_M_V2-V3_POI_1.pdf"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "How to approach everyday concentrator care",
+        "level": 2
+      },
+      {
+        "type": "heading",
+        "text": "Keep the manual and equipment details accessible",
+        "level": 3
+      },
+      {
+        "type": "paragraph",
+        "text": "Store the user manual, model number, serial number and supplier’s contact information together. This makes it easier for you—or a family member—to explain a problem when requesting help."
+      },
+      {
+        "type": "paragraph",
+        "text": "If you no longer have the manual, ask your supplier for the correct version."
+      },
+      {
+        "type": "heading",
+        "text": "Follow the manufacturer’s cleaning instructions",
+        "level": 3
+      },
+      {
+        "type": "paragraph",
+        "text": "Before cleaning, check which surfaces and accessories you may clean, which products are permitted, and how to prepare the equipment."
+      },
+      {
+        "type": "paragraph",
+        "text": "For VisionAire models, the manufacturer instructs users to switch off and disconnect the machine before cleaning, prevent liquid from entering it, and avoid applying liquid directly to the unit. If you depend on continuous prescribed oxygen, agree on appropriate backup arrangements with your healthcare professional or equipment provider before interrupting use. CAIRE cleaning and care instructions",
+        "links": [
+          {
+            "text": "CAIRE cleaning and care instructions",
+            "href": "https://files.caireinc.com/VisionAire2-3-MN165-1%20H%20V2-V3%20POI%208.pdf"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Keep ventilation openings clear",
+        "level": 3
+      },
+      {
+        "type": "paragraph",
+        "text": "Follow your manual’s placement and clearance instructions. Do not allow curtains, bedding or other objects to cover the air openings."
+      },
+      {
+        "type": "paragraph",
+        "text": "Practical example: If you move a concentrator beside a bed, check that a blanket cannot fall over its vents. Use the clearance specified for your model rather than guessing a suitable distance. CAIRE equipment safety guidance",
+        "links": [
+          {
+            "text": "CAIRE equipment safety guidance",
+            "href": "https://files.caireinc.com/Manuals/MN165-1_M_V2-V3_POI_1.pdf"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Do oxygen concentrator filters need cleaning or replacement?",
+        "level": 2
+      },
+      {
+        "type": "paragraph",
+        "text": "It depends on the machine and the filter."
+      },
+      {
+        "type": "paragraph",
+        "text": "An external particle filter and an internal filter can have different care requirements. Some devices have user-cleanable filters; others have different maintenance arrangements. CAIRE advises users to consult their model’s instructions rather than assume every concentrator needs the same care. CAIRE patient FAQs",
+        "links": [
+          {
+            "text": "CAIRE patient FAQs",
+            "href": "https://www.caireinc.com/patients/resources/faqs/"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Before ordering oxygen concentrator replacement filters in Nepal, provide:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "The concentrator’s brand and full model name.",
+          "A photograph of the existing filter.",
+          "Its part number, if available.",
+          "Any instructions or service history you have."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Do not wash a filter unless its instructions permit washing. Ask whether replacement is a user task or requires a technician."
+      },
+      {
+        "type": "heading",
+        "text": "What should you do about a persistent yellow light or alarm?",
+        "level": 2
+      },
+      {
+        "type": "paragraph",
+        "text": "A yellow light or repeated alarm should be interpreted using the troubleshooting instructions for the exact model. Avoid assuming that an online explanation for a different machine identifies your problem."
+      },
+      {
+        "type": "paragraph",
+        "text": "Make a note of:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "When the warning starts.",
+          "Whether it is continuous or intermittent.",
+          "Any display message or alarm pattern.",
+          "Whether the machine’s operation has changed."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Follow only the checks permitted in your manual. If the problem remains unresolved, contact your equipment provider. Do not open the cabinet or change prescribed oxygen settings to try to clear an alarm. CAIRE VisionAire troubleshooting guidance",
+        "links": [
+          {
+            "text": "CAIRE VisionAire troubleshooting guidance",
+            "href": "https://files.caireinc.com/Manuals/MN238.pdf"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "If oxygen delivery stops, follow the backup plan agreed with your healthcare professional and equipment provider. If the patient is struggling to breathe or becomes seriously unwell, seek urgent medical assistance rather than waiting for a repair appointment."
+      },
+      {
+        "type": "heading",
+        "text": "How often should an oxygen concentrator be serviced?",
+        "level": 2
+      },
+      {
+        "type": "paragraph",
+        "text": "There is no single maintenance schedule suitable for every concentrator."
+      },
+      {
+        "type": "paragraph",
+        "text": "Ask your equipment provider to explain:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Which care tasks apply to your model.",
+          "Whether scheduled technical inspections are required.",
+          "Which filters or accessories need attention.",
+          "What symptoms should prompt a service request."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Do not assume a monthly, six-monthly or annual servicing package is required simply because you saw that interval online. Follow the manufacturer’s requirements for your equipment. CAIRE maintenance information",
+        "links": [
+          {
+            "text": "CAIRE maintenance information",
+            "href": "https://www.caireinc.com/patients/resources/faqs/"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Preparing for oxygen concentrator servicing in Nepal",
+        "level": 2
+      },
+      {
+        "type": "paragraph",
+        "text": "A clear description helps the service team understand your request before discussing an assessment."
+      },
+      {
+        "type": "paragraph",
+        "text": "Prepare your model and serial number, location, contact number, symptoms and any previous repair information. Ask the provider to confirm the proposed work, estimated charges, parts availability and arrangements before handing over the equipment."
+      },
+      {
+        "type": "paragraph",
+        "text": "Practical example: Instead of saying “the machine is not working,” explain: “The alarm starts after several minutes. This is the model number, and here is a photo of the indicator.” This gives the team useful information without attempting to diagnose the fault yourself."
+      },
+      {
+        "type": "paragraph",
+        "text": "If a family member abroad is arranging support, nominate someone in Nepal who can provide equipment details and coordinate access."
+      },
+      {
+        "type": "heading",
+        "text": "Frequently asked questions",
+        "level": 2
+      },
+      {
+        "type": "heading",
+        "text": "Can I service my oxygen concentrator myself?",
+        "level": 3
+      },
+      {
+        "type": "paragraph",
+        "text": "Carry out only the user-care tasks allowed in the manual. Leave internal inspections and repairs to an appropriately qualified technician."
+      },
+      {
+        "type": "heading",
+        "text": "Can I buy a filter that looks like the old one?",
+        "level": 3
+      },
+      {
+        "type": "paragraph",
+        "text": "Appearance alone does not confirm compatibility. Check the equipment model and filter part number with the supplier before ordering."
+      },
+      {
+        "type": "heading",
+        "text": "Does a yellow light always mean the filter needs changing?",
+        "level": 3
+      },
+      {
+        "type": "paragraph",
+        "text": "Do not make that assumption. Check the alarm information for your exact model and contact your provider if the warning remains unresolved."
+      },
+      {
+        "type": "heading",
+        "text": "Should I change my oxygen flow setting if the machine sounds different?",
+        "level": 3
+      },
+      {
+        "type": "paragraph",
+        "text": "Do not change prescribed settings to troubleshoot the equipment. Contact your healthcare professional about treatment settings and your equipment provider about machine problems."
+      },
+      {
+        "type": "heading",
+        "text": "Need equipment or servicing assistance in Nepal?",
+        "level": 2
+      },
+      {
+        "type": "paragraph",
+        "text": "Multi Equipment Trade and Services supplies oxygen concentrators in Nepal. Contact our team with your equipment’s brand, model and requirements to discuss suitable products, replacement filter options or the next step for a servicing inquiry."
+      },
+      {
+        "type": "paragraph",
+        "text": "Send a service request or contact our team. Please confirm service scope, compatibility, availability, charges and scheduling directly before making arrangements.",
+        "links": [
+          {
+            "text": "Send a service request",
+            "href": "/service-request"
+          },
+          {
+            "text": "contact our team",
+            "href": "/contact"
+          }
+        ]
+      }
+    ]
   }
 ]
