@@ -11,9 +11,9 @@ const block = z.discriminatedUnion('type', [
  z.object({type:z.literal('image'),src:image,alt:z.string().min(1),caption:z.string().optional()}),
 ]);
 export const articleSchema = z.object({
- slug, title:z.string(), excerpt:z.string(), author:z.string(), publishedAt:date,
+ slug, title:z.string(), excerpt:z.string(), author:z.string(), authorType:z.enum(['Person','Organization']).optional(), publishedAt:date,
  updatedAt:date.optional(), published:z.boolean().default(false), noindex:z.boolean().default(false),
- featuredImage:z.string().default(''), imageAlt:z.string().default(''),
+ featuredImage:z.string().default(''), featuredImageFit:z.enum(['cover','contain']).optional(), imageAlt:z.string().default(''),
  seoTitle:z.string().optional(), seoDescription:z.string().optional(),
  canonicalUrl:z.string().url().refine(value => value.startsWith('https://'), 'Canonical URL must use HTTPS').optional(),
  content:z.array(block),

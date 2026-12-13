@@ -14,6 +14,8 @@ Edit content/blog/articles.json. This is the single article library; each object
 
     node scripts/new-blog-article.mjs my-article-slug "My article title"
 
+Use authorType: "Organization" for a business/team author, or "Person" for an individual. Set featuredImageFit to "contain" to show a complete product photo without cropping; the default is "cover".
+
 Fill in title, excerpt, author, publishedAt (real YYYY-MM-DD date, UTC publication day), featuredImage and descriptive imageAlt. Place optimized article images under public/images/blog/ and reference /images/blog/filename.webp. Never overwrite unrelated images.
 
 content is an array of safe blocks:
