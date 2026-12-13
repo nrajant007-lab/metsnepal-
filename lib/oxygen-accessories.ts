@@ -3,8 +3,8 @@ import { product as createProduct } from './clinical-products';
 
 export const oxygenAccessoryProducts: Product[] = [
     {
-        ...createProduct('oxygen-concentrator-hepa-filter', 'Oxygen Concentrator HEPA Filter', 'Unspecified', 'service-spare-parts', 'Filters', '/images/oxygen-concentrator-hepa-filter.png', 'Replacement HEPA filter options for oxygen concentrators. Contact us to match the correct filter to your equipment.'),
-        description: 'Oxygen concentrator HEPA filter options for replacement and maintenance. The supplied photo shows several filter designs; it does not represent a confirmed multi-piece kit. Share your concentrator brand, model and existing filter part number or photo so our team can confirm the appropriate replacement. Installation and replacement intervals must follow the equipment manufacturer’s instructions.',
+        ...createProduct('oxygen-concentrator-hepa-filter', 'Oxygen Concentrator HEPA Filter', 'Unspecified', 'service-spare-parts', 'Filters', '/images/oxygen-concentrator-hepa-filter.png', 'Oxygen concentrator HEPA filter options in Nepal. Contact Multi Equipment in Lalitpur to confirm the correct replacement for your equipment.'),
+        description: 'Oxygen concentrator HEPA filters in Nepal for model-specific replacement and maintenance. The supplied photo shows several filter designs; it does not represent a confirmed multi-piece kit. Share your concentrator brand, model and existing filter part number or photo so our team can confirm the appropriate replacement. Installation and replacement intervals must follow the equipment manufacturer’s instructions.',
         features: ['Replacement filter options', 'Model-specific compatibility assistance'],
         specifications: [{ name: 'Product type', value: 'Oxygen concentrator HEPA filter' }, { name: 'Part number, dimensions and filtration rating', value: 'Contact us to confirm the selected filter.' }],
         applications: 'Maintenance of compatible oxygen concentrators, following the manufacturer’s service instructions.',
@@ -12,8 +12,8 @@ export const oxygenAccessoryProducts: Product[] = [
         tags: ['oxygen', 'concentrator', 'HEPA', 'Hapa', 'filter', 'replacement', 'spare parts']
     },
     {
-        ...createProduct('oxygen-concentrator-filter', 'Oxygen Concentrator Filter', 'Unspecified', 'service-spare-parts', 'Filters', '/images/oxygen-concentrator-filter.jpg', 'Replacement filter options for compatible oxygen concentrators. Ask our team about the correct type and fit.'),
-        description: 'Replacement oxygen concentrator filter options for equipment maintenance. The supplied photo illustrates different filter types, rather than a confirmed kit. Send your equipment brand, model and filter details to confirm compatibility, part number and the quantity required. Follow the manufacturer’s instructions for cleaning or replacement; filter maintenance requirements vary by model.',
+        ...createProduct('oxygen-concentrator-filter', 'Oxygen Concentrator Filter', 'Unspecified', 'service-spare-parts', 'Filters', '/images/oxygen-concentrator-filter.jpg', 'Oxygen concentrator replacement filters in Nepal. Ask Multi Equipment in Lalitpur to confirm the correct filter type, part number and fit.'),
+        description: 'Oxygen concentrator filters in Nepal for equipment maintenance and model-specific replacement. The supplied photo illustrates different filter types, rather than a confirmed kit. Send your equipment brand, model and filter details to confirm compatibility, part number and the quantity required. Follow the manufacturer’s instructions for cleaning or replacement; filter maintenance requirements vary by model.',
         features: ['Different replacement filter options', 'Compatibility confirmation before ordering'],
         specifications: [{ name: 'Product type', value: 'Oxygen concentrator replacement filter' }, { name: 'Filter type and part number', value: 'Confirm against the equipment model.' }],
         applications: 'Maintenance of compatible oxygen concentrators.',
