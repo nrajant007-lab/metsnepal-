@@ -1,3 +1,22 @@
-import { getProducts, getCategories, getBrands } from '@/lib/db';
-import { siteOrigin, legalPages } from '@/lib/catalog';
-export default async function sitemap() { const products = (await getProducts()).filter(p => p.published); const cats = await getCategories(); const brands = (await getBrands()).filter(b => b.published); return ['', '/products', '/categories', '/brands', '/services', '/service-request', '/request-quote', '/about', '/contact', ...legalPages.map(([s]) => '/' + s), ...products.map(p => '/products/' + p.slug), ...cats.map(c => '/categories/' + c.slug), ...brands.map(b => '/brands/' + b.slug)].map(p => ({ url: siteOrigin + p, changeFrequency: 'monthly' as const, priority: p === '' ? 1 : .7 })); }
+import type { MetadataRoute } from 'next';
+import { getProducts, getCategories, getBrands, previewCatalog } from '@/lib/db';
+import { legalPages } from '@/lib/catalog';
+import blogPaths from '@/lib/blog-sitemap-paths.json';
+import { indexable, sitemapUrls, validSlug } from '@/lib/sitemap-pages';
+
+// Read published data per request instead of freezing catalog URLs at build time.
+export const dynamic = 'force-dynamic';
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+ if (await previewCatalog()) return [];
+ const [products, categories, brands] = await Promise.all([getProducts(), getCategories(), getBrands()]);
+ const segment = (slug: string) => encodeURIComponent(slug);
+ return sitemapUrls([
+  '/', '/products', '/categories', '/brands', '/accessories', '/services',
+  '/service-request', '/request-quote', '/about', '/contact',
+  ...legalPages.map(([slug]) => '/' + slug),
+  ...products.filter(p => p.published && indexable(p) && validSlug(p.slug)).map(p => '/products/' + segment(p.slug)),
+  ...categories.filter(c => indexable(c) && validSlug(c.slug)).map(c => '/categories/' + segment(c.slug)),
+  ...brands.filter(b => b.published && indexable(b) && validSlug(b.slug)).map(b => '/brands/' + segment(b.slug)),
+  ...blogPaths,
+ ]);
+}

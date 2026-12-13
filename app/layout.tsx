@@ -8,7 +8,7 @@ import { companyFromContent } from '@/lib/company';
 import { getContent, getCategories } from '@/lib/db';
 import { categories as defaults } from '@/lib/catalog';
 export const metadata: Metadata = {
-    metadataBase: new URL('https://multi-equipment-nepal.whole-hill-4202.chatgpt.site'),
+    metadataBase: new URL('https://www.metsnepal.com'),
     title: { default: 'Multi Equipment | Medical Equipment Supply & Service Nepal', template: '%s | Multi Equipment Nepal' },
     description: 'Multi Equipment Trade and Services Pvt. Ltd. Medical equipment supply, sales, technical service and repair support in Chakupat, Lalitpur, Nepal.',
     openGraph: { title: 'Multi Equipment Trade and Services', description: 'Medical Equipment Supply, Sales & Service in Nepal', locale: 'en_NP', type: 'website' },
