@@ -51,7 +51,7 @@ export async function seed() {
     if (!await db.prepare('SELECT key FROM content WHERE key=?').bind('_clinical_products_v1').first()) {
         const additions = clinicalProducts.map(p => db.prepare('INSERT OR IGNORE INTO products (id,slug,data,published) VALUES (?,?,?,1)').bind(p.id, p.slug, JSON.stringify(p)));
         for (const name of ['Huntleigh', 'Best Care']) {
-            const slug = name.toLowerCase().replaceAll(' ', '-');
+            const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
             additions.push(db.prepare('INSERT OR IGNORE INTO brands (id,slug,data) VALUES (?,?,?)').bind(slug, slug, JSON.stringify({ name, description: `Browse ${name} products and contact us for current price and availability.`, logo: '', published: true })));
         }
         additions.push(db.prepare('INSERT INTO content (key,value) VALUES (?,?)').bind('_clinical_products_v1', 'Sonicaid One and Best Care Nebulizer Pro supplied by the company'));
@@ -127,7 +127,7 @@ export async function getCategories() { if (bundledCatalogOnly()) return categor
     slug:string;
     data: string;
 }>(); return rows.results.map(r => ({...JSON.parse(r.data),id:r.id,slug:r.slug})); }
-export async function getBrands() { if (bundledCatalogOnly()) return [...new Set(bundledProducts().map(p => p.brand))].map(name => ({id:name.toLowerCase().replaceAll(' ', '-'), slug:name.toLowerCase().replaceAll(' ', '-'), name, description:'', logo:'', published:true})); await seed(); const rows = await database().prepare('SELECT id,slug,data FROM brands').all<{
+export async function getBrands() { if (bundledCatalogOnly()) return [...new Set(bundledProducts().map(p => p.brand))].map(name => ({id:name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), slug:name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), name, description:'', logo:'', published:true})); await seed(); const rows = await database().prepare('SELECT id,slug,data FROM brands').all<{
     id: string;
     slug: string;
     data: string;

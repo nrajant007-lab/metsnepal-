@@ -1,0 +1,14 @@
+# Multi Equipment Trade and Services
+
+> Medical equipment supply, sales, servicing and repair support in Lalitpur, Nepal.
+
+Contact the team to confirm model compatibility, prices, availability and service scope. Product information is general information; follow the manufacturer's instructions and prescribed therapy.
+
+## Public website
+
+- [Products](https://www.metsnepal.com/products): Medical equipment catalogue.
+- [Accessories](https://www.metsnepal.com/accessories): Oxygen and sleep therapy accessories.
+- [Services](https://www.metsnepal.com/services): Equipment inspection, maintenance and repair inquiries.
+- [Blog](https://www.metsnepal.com/blog): Equipment care articles.
+- [Contact](https://www.metsnepal.com/contact): Contact and office information.
+- [Sitemap](https://www.metsnepal.com/sitemap.xml): Public indexable URLs.

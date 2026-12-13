@@ -30,6 +30,7 @@ export default async function RootLayout({ children, }: Readonly<{
         console.error('Company settings temporarily unavailable');
     }
     return (<html lang="en">
+      <head><link rel="preload" href="/fonts/manrope-latin-v23.woff2" as="font" type="font/woff2" crossOrigin="anonymous"/></head>
       <body className="antialiased"><MetaPixel /><CompanyProvider value={companyFromContent(content)}><a href="#main" className="sr-only focus:not-sr-only">Skip to content</a><Header />{content.promotion && <div className="notice" style={{ borderRadius: 0, textAlign: 'center' }}>{content.promotion}</div>}<main id="main">{children}</main><Footer categoryData={categories}/><Toaster /></CompanyProvider></body>
     </html>);
 }

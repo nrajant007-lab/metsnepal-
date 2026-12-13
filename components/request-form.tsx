@@ -26,7 +26,6 @@ export default function RequestForm({ kind, product = '', productId = '', onDone
     const emailForm = kind !== 'review';
     const formTitle = { quote: 'Quotation request', service: 'Service request', contact: contactType, review: 'Review' }[kind];
     const submit = async (e: React.FormEvent<HTMLFormElement>) => { if (emailForm) {
-        if (kind !== 'quote') return;
         e.preventDefault();
         if (busy) return;
         const form = e.currentTarget;
@@ -46,7 +45,7 @@ export default function RequestForm({ kind, product = '', productId = '', onDone
             let result: { ok?: boolean; error?: string } = {};
             try { result = await response.json(); } catch { /* Provider can return an HTML error page. */ }
             if (!response.ok || !result.ok) {
-                throw new Error(result.error || 'Your quotation could not be emailed. Your details remain here. Please call or WhatsApp our team.');
+                throw new Error(result.error || 'Your request could not be emailed. Your details remain here. Please call or WhatsApp our team.');
             }
             setDone(true);
             onDone?.();

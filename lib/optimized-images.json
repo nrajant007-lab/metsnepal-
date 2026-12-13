@@ -1,0 +1,624 @@
+{
+  "/images/airsep-document-1.jpg": {
+    "width": 700,
+    "height": 700,
+    "variants": [
+      {
+        "width": 320,
+        "url": "/images/optimized/airsep-document-1-d0f3a4cb9b-320.webp"
+      },
+      {
+        "width": 640,
+        "url": "/images/optimized/airsep-document-1-d0f3a4cb9b-640.webp"
+      },
+      {
+        "width": 700,
+        "url": "/images/optimized/airsep-document-1-d0f3a4cb9b-700.webp"
+      }
+    ]
+  },
+  "/images/airsep-document-2.jpg": {
+    "width": 255,
+    "height": 255,
+    "variants": [
+      {
+        "width": 255,
+        "url": "/images/optimized/airsep-document-2-ef99a56a40-255.webp"
+      }
+    ]
+  },
+  "/images/airsep-document-3.jpg": {
+    "width": 600,
+    "height": 600,
+    "variants": [
+      {
+        "width": 320,
+        "url": "/images/optimized/airsep-document-3-c6e965c014-320.webp"
+      },
+      {
+        "width": 600,
+        "url": "/images/optimized/airsep-document-3-c6e965c014-600.webp"
+      }
+    ]
+  },
+  "/images/best-care-nebulizer-pro.jpeg": {
+    "width": 1000,
+    "height": 1000,
+    "variants": [
+      {
+        "width": 320,
+        "url": "/images/optimized/best-care-nebulizer-pro-e897cc2803-320.webp"
+      },
+      {
+        "width": 640,
+        "url": "/images/optimized/best-care-nebulizer-pro-e897cc2803-640.webp"
+      },
+      {
+        "width": 960,
+        "url": "/images/optimized/best-care-nebulizer-pro-e897cc2803-960.webp"
+      },
+      {
+        "width": 1000,
+        "url": "/images/optimized/best-care-nebulizer-pro-e897cc2803-1000.webp"
+      }
+    ]
+  },
+  "/images/blog/airsep-visionaire-oxygen-concentrator.jpg": {
+    "width": 1000,
+    "height": 1000,
+    "variants": [
+      {
+        "width": 320,
+        "url": "/images/optimized/airsep-visionaire-oxygen-concentrator-84abf1a6b6-320.webp"
+      },
+      {
+        "width": 640,
+        "url": "/images/optimized/airsep-visionaire-oxygen-concentrator-84abf1a6b6-640.webp"
+      },
+      {
+        "width": 960,
+        "url": "/images/optimized/airsep-visionaire-oxygen-concentrator-84abf1a6b6-960.webp"
+      },
+      {
+        "width": 1000,
+        "url": "/images/optimized/airsep-visionaire-oxygen-concentrator-84abf1a6b6-1000.webp"
+      }
+    ]
+  },
+  "/images/caire-list-image1.jpeg": {
+    "width": 300,
+    "height": 387,
+    "variants": [
+      {
+        "width": 300,
+        "url": "/images/optimized/caire-list-image1-5d3c761485-300.webp"
+      }
+    ]
+  },
+  "/images/caire-list-image2.jpeg": {
+    "width": 554,
+    "height": 554,
+    "variants": [
+      {
+        "width": 320,
+        "url": "/images/optimized/caire-list-image2-478d70a19d-320.webp"
+      },
+      {
+        "width": 554,
+        "url": "/images/optimized/caire-list-image2-478d70a19d-554.webp"
+      }
+    ]
+  },
+  "/images/caire-list-image3.jpeg": {
+    "width": 630,
+    "height": 630,
+    "variants": [
+      {
+        "width": 320,
+        "url": "/images/optimized/caire-list-image3-616274cf32-320.webp"
+      },
+      {
+        "width": 630,
+        "url": "/images/optimized/caire-list-image3-616274cf32-630.webp"
+      }
+    ]
+  },
+  "/images/caire-list-image4.jpeg": {
+    "width": 1083,
+    "height": 1276,
+    "variants": [
+      {
+        "width": 320,
+        "url": "/images/optimized/caire-list-image4-e6d118d854-320.webp"
+      },
+      {
+        "width": 640,
+        "url": "/images/optimized/caire-list-image4-e6d118d854-640.webp"
+      },
+      {
+        "width": 960,
+        "url": "/images/optimized/caire-list-image4-e6d118d854-960.webp"
+      },
+      {
+        "width": 1083,
+        "url": "/images/optimized/caire-list-image4-e6d118d854-1083.webp"
+      }
+    ]
+  },
+  "/images/caire-list-image5.jpeg": {
+    "width": 884,
+    "height": 890,
+    "variants": [
+      {
+        "width": 320,
+        "url": "/images/optimized/caire-list-image5-36eb5de27b-320.webp"
+      },
+      {
+        "width": 640,
+        "url": "/images/optimized/caire-list-image5-36eb5de27b-640.webp"
+      },
+      {
+        "width": 884,
+        "url": "/images/optimized/caire-list-image5-36eb5de27b-884.webp"
+      }
+    ]
+  },
+  "/images/caire-list-image6.png": {
+    "width": 600,
+    "height": 600,
+    "variants": [
+      {
+        "width": 320,
+        "url": "/images/optimized/caire-list-image6-22b5ef4fb6-320.webp"
+      },
+      {
+        "width": 600,
+        "url": "/images/optimized/caire-list-image6-22b5ef4fb6-600.webp"
+      }
+    ]
+  },
+  "/images/caire-list-image7.jpeg": {
+    "width": 720,
+    "height": 538,
+    "variants": [
+      {
+        "width": 320,
+        "url": "/images/optimized/caire-list-image7-5b6e2c24e3-320.webp"
+      },
+      {
+        "width": 640,
+        "url": "/images/optimized/caire-list-image7-5b6e2c24e3-640.webp"
+      },
+      {
+        "width": 720,
+        "url": "/images/optimized/caire-list-image7-5b6e2c24e3-720.webp"
+      }
+    ]
+  },
+  "/images/cpap-bipap-mask.jpg": {
+    "width": 632,
+    "height": 316,
+    "variants": [
+      {
+        "width": 320,
+        "url": "/images/optimized/cpap-bipap-mask-07cf1abebf-320.webp"
+      },
+      {
+        "width": 632,
+        "url": "/images/optimized/cpap-bipap-mask-07cf1abebf-632.webp"
+      }
+    ]
+  },
+  "/images/heated-tube.jpg": {
+    "width": 554,
+    "height": 554,
+    "variants": [
+      {
+        "width": 320,
+        "url": "/images/optimized/heated-tube-152217e95d-320.webp"
+      },
+      {
+        "width": 554,
+        "url": "/images/optimized/heated-tube-152217e95d-554.webp"
+      }
+    ]
+  },
+  "/images/hero-airsep-room.png": {
+    "width": 1448,
+    "height": 1086,
+    "variants": [
+      {
+        "width": 320,
+        "url": "/images/optimized/hero-airsep-room-5cbf27cd19-320.webp"
+      },
+      {
+        "width": 640,
+        "url": "/images/optimized/hero-airsep-room-5cbf27cd19-640.webp"
+      },
+      {
+        "width": 960,
+        "url": "/images/optimized/hero-airsep-room-5cbf27cd19-960.webp"
+      },
+      {
+        "width": 1448,
+        "url": "/images/optimized/hero-airsep-room-5cbf27cd19-1448.webp"
+      }
+    ]
+  },
+  "/images/hero-replacement-image1.jpeg": {
+    "width": 708,
+    "height": 1024,
+    "variants": [
+      {
+        "width": 320,
+        "url": "/images/optimized/hero-replacement-image1-b659786b9e-320.webp"
+      },
+      {
+        "width": 640,
+        "url": "/images/optimized/hero-replacement-image1-b659786b9e-640.webp"
+      },
+      {
+        "width": 708,
+        "url": "/images/optimized/hero-replacement-image1-b659786b9e-708.webp"
+      }
+    ]
+  },
+  "/images/hero.webp": {
+    "width": 1200,
+    "height": 900,
+    "variants": [
+      {
+        "width": 320,
+        "url": "/images/optimized/hero-ee239fe964-320.webp"
+      },
+      {
+        "width": 640,
+        "url": "/images/optimized/hero-ee239fe964-640.webp"
+      },
+      {
+        "width": 960,
+        "url": "/images/optimized/hero-ee239fe964-960.webp"
+      },
+      {
+        "width": 1200,
+        "url": "/images/optimized/hero-ee239fe964-1200.webp"
+      }
+    ]
+  },
+  "/images/mask.png": {
+    "width": 300,
+    "height": 295,
+    "variants": [
+      {
+        "width": 300,
+        "url": "/images/optimized/mask-2eab0c063d-300.webp"
+      }
+    ]
+  },
+  "/images/mask.webp": {
+    "width": 300,
+    "height": 295,
+    "variants": [
+      {
+        "width": 300,
+        "url": "/images/optimized/mask-97ec445b33-300.webp"
+      }
+    ]
+  },
+  "/images/mets-logo-4k.png": {
+    "width": 4096,
+    "height": 4096,
+    "variants": [
+      {
+        "width": 320,
+        "url": "/images/optimized/mets-logo-4k-d874b41b0b-320.webp"
+      },
+      {
+        "width": 640,
+        "url": "/images/optimized/mets-logo-4k-d874b41b0b-640.webp"
+      },
+      {
+        "width": 960,
+        "url": "/images/optimized/mets-logo-4k-d874b41b0b-960.webp"
+      },
+      {
+        "width": 1448,
+        "url": "/images/optimized/mets-logo-4k-d874b41b0b-1448.webp"
+      }
+    ]
+  },
+  "/images/mets-logo-restored.png": {
+    "width": 1254,
+    "height": 1254,
+    "variants": [
+      {
+        "width": 320,
+        "url": "/images/optimized/mets-logo-restored-fa63419254-320.webp"
+      },
+      {
+        "width": 640,
+        "url": "/images/optimized/mets-logo-restored-fa63419254-640.webp"
+      },
+      {
+        "width": 960,
+        "url": "/images/optimized/mets-logo-restored-fa63419254-960.webp"
+      },
+      {
+        "width": 1254,
+        "url": "/images/optimized/mets-logo-restored-fa63419254-1254.webp"
+      }
+    ]
+  },
+  "/images/mets-logo-web.webp": {
+    "width": 320,
+    "height": 320,
+    "variants": [
+      {
+        "width": 320,
+        "url": "/images/optimized/mets-logo-web-25e774b134-320.webp"
+      }
+    ]
+  },
+  "/images/mets-logo.jpg": {
+    "width": 960,
+    "height": 1096,
+    "variants": [
+      {
+        "width": 320,
+        "url": "/images/optimized/mets-logo-392829fb8a-320.webp"
+      },
+      {
+        "width": 640,
+        "url": "/images/optimized/mets-logo-392829fb8a-640.webp"
+      },
+      {
+        "width": 960,
+        "url": "/images/optimized/mets-logo-392829fb8a-960.webp"
+      }
+    ]
+  },
+  "/images/oxygen-accessories.jpg": {
+    "width": 200,
+    "height": 310,
+    "variants": [
+      {
+        "width": 200,
+        "url": "/images/optimized/oxygen-accessories-4d1c56a4fe-200.webp"
+      }
+    ]
+  },
+  "/images/oxygen-concentrator-filter.jpg": {
+    "width": 310,
+    "height": 310,
+    "variants": [
+      {
+        "width": 310,
+        "url": "/images/optimized/oxygen-concentrator-filter-c2b6743951-310.webp"
+      }
+    ]
+  },
+  "/images/oxygen-concentrator-hepa-filter.png": {
+    "width": 1200,
+    "height": 800,
+    "variants": [
+      {
+        "width": 320,
+        "url": "/images/optimized/oxygen-concentrator-hepa-filter-282bc2bc2f-320.webp"
+      },
+      {
+        "width": 640,
+        "url": "/images/optimized/oxygen-concentrator-hepa-filter-282bc2bc2f-640.webp"
+      },
+      {
+        "width": 960,
+        "url": "/images/optimized/oxygen-concentrator-hepa-filter-282bc2bc2f-960.webp"
+      },
+      {
+        "width": 1200,
+        "url": "/images/optimized/oxygen-concentrator-hepa-filter-282bc2bc2f-1200.webp"
+      }
+    ]
+  },
+  "/images/oxygen-concentrator-service.jpg": {
+    "width": 940,
+    "height": 1072,
+    "variants": [
+      {
+        "width": 320,
+        "url": "/images/optimized/oxygen-concentrator-service-25c56d3aa6-320.webp"
+      },
+      {
+        "width": 640,
+        "url": "/images/optimized/oxygen-concentrator-service-25c56d3aa6-640.webp"
+      },
+      {
+        "width": 940,
+        "url": "/images/optimized/oxygen-concentrator-service-25c56d3aa6-940.webp"
+      }
+    ]
+  },
+  "/images/portable.png": {
+    "width": 200,
+    "height": 310,
+    "variants": [
+      {
+        "width": 200,
+        "url": "/images/optimized/portable-6eaceea68c-200.webp"
+      }
+    ]
+  },
+  "/images/portable.webp": {
+    "width": 200,
+    "height": 310,
+    "variants": [
+      {
+        "width": 200,
+        "url": "/images/optimized/portable-db6d2fcc2f-200.webp"
+      }
+    ]
+  },
+  "/images/salter-labs-cannula.jpg": {
+    "width": 554,
+    "height": 554,
+    "variants": [
+      {
+        "width": 320,
+        "url": "/images/optimized/salter-labs-cannula-abcb27b97a-320.webp"
+      },
+      {
+        "width": 554,
+        "url": "/images/optimized/salter-labs-cannula-abcb27b97a-554.webp"
+      }
+    ]
+  },
+  "/images/salter-labs-humidifier-bottle.jpg": {
+    "width": 431,
+    "height": 464,
+    "variants": [
+      {
+        "width": 320,
+        "url": "/images/optimized/salter-labs-humidifier-bottle-b5e29f223e-320.webp"
+      },
+      {
+        "width": 431,
+        "url": "/images/optimized/salter-labs-humidifier-bottle-b5e29f223e-431.webp"
+      }
+    ]
+  },
+  "/images/sbox.png": {
+    "width": 1024,
+    "height": 780,
+    "variants": [
+      {
+        "width": 320,
+        "url": "/images/optimized/sbox-26d070eb05-320.webp"
+      },
+      {
+        "width": 640,
+        "url": "/images/optimized/sbox-26d070eb05-640.webp"
+      },
+      {
+        "width": 960,
+        "url": "/images/optimized/sbox-26d070eb05-960.webp"
+      },
+      {
+        "width": 1024,
+        "url": "/images/optimized/sbox-26d070eb05-1024.webp"
+      }
+    ]
+  },
+  "/images/sbox.webp": {
+    "width": 700,
+    "height": 533,
+    "variants": [
+      {
+        "width": 320,
+        "url": "/images/optimized/sbox-ebc6672caa-320.webp"
+      },
+      {
+        "width": 640,
+        "url": "/images/optimized/sbox-ebc6672caa-640.webp"
+      },
+      {
+        "width": 700,
+        "url": "/images/optimized/sbox-ebc6672caa-700.webp"
+      }
+    ]
+  },
+  "/images/sonicaid-one.jpg": {
+    "width": 1200,
+    "height": 1200,
+    "variants": [
+      {
+        "width": 320,
+        "url": "/images/optimized/sonicaid-one-b39acaed96-320.webp"
+      },
+      {
+        "width": 640,
+        "url": "/images/optimized/sonicaid-one-b39acaed96-640.webp"
+      },
+      {
+        "width": 960,
+        "url": "/images/optimized/sonicaid-one-b39acaed96-960.webp"
+      },
+      {
+        "width": 1200,
+        "url": "/images/optimized/sonicaid-one-b39acaed96-1200.webp"
+      }
+    ]
+  },
+  "/images/visionaire.png": {
+    "width": 200,
+    "height": 310,
+    "variants": [
+      {
+        "width": 200,
+        "url": "/images/optimized/visionaire-a3d6207715-200.webp"
+      }
+    ]
+  },
+  "/images/visionaire.webp": {
+    "width": 200,
+    "height": 310,
+    "variants": [
+      {
+        "width": 200,
+        "url": "/images/optimized/visionaire-398b9de56a-200.webp"
+      }
+    ]
+  },
+  "/images/web-document-image1.jpeg": {
+    "width": 255,
+    "height": 255,
+    "variants": [
+      {
+        "width": 255,
+        "url": "/images/optimized/web-document-image1-ef99a56a40-255.webp"
+      }
+    ]
+  },
+  "/images/web-document-image2.jpeg": {
+    "width": 1290,
+    "height": 860,
+    "variants": [
+      {
+        "width": 320,
+        "url": "/images/optimized/web-document-image2-67d6a8c1cb-320.webp"
+      },
+      {
+        "width": 640,
+        "url": "/images/optimized/web-document-image2-67d6a8c1cb-640.webp"
+      },
+      {
+        "width": 960,
+        "url": "/images/optimized/web-document-image2-67d6a8c1cb-960.webp"
+      },
+      {
+        "width": 1290,
+        "url": "/images/optimized/web-document-image2-67d6a8c1cb-1290.webp"
+      }
+    ]
+  },
+  "/images/web-document-image3.jpeg": {
+    "width": 1200,
+    "height": 800,
+    "variants": [
+      {
+        "width": 320,
+        "url": "/images/optimized/web-document-image3-8fa96a2770-320.webp"
+      },
+      {
+        "width": 640,
+        "url": "/images/optimized/web-document-image3-8fa96a2770-640.webp"
+      },
+      {
+        "width": 960,
+        "url": "/images/optimized/web-document-image3-8fa96a2770-960.webp"
+      },
+      {
+        "width": 1200,
+        "url": "/images/optimized/web-document-image3-8fa96a2770-1200.webp"
+      }
+    ]
+  }
+}
