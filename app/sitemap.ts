@@ -1,3 +1,4 @@
+import { getArticleSitemap } from '@/lib/blog';
 import type { MetadataRoute } from 'next';
 import { getProducts, getCategories, getBrands, previewCatalog } from '@/lib/db';
 import { legalPages } from '@/lib/catalog';
@@ -10,13 +11,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
  if (await previewCatalog()) return [];
  const [products, categories, brands] = await Promise.all([getProducts(), getCategories(), getBrands()]);
  const segment = (slug: string) => encodeURIComponent(slug);
- return sitemapUrls([
+ const entries: MetadataRoute.Sitemap = [...sitemapUrls([
   '/', '/products', '/categories', '/brands', '/accessories', '/services',
   '/service-request', '/request-quote', '/about', '/contact',
   ...legalPages.map(([slug]) => '/' + slug),
   ...products.filter(p => p.published && indexable(p) && validSlug(p.slug)).map(p => '/products/' + segment(p.slug)),
   ...categories.filter(c => indexable(c) && validSlug(c.slug)).map(c => '/categories/' + segment(c.slug)),
   ...brands.filter(b => b.published && indexable(b) && validSlug(b.slug)).map(b => '/brands/' + segment(b.slug)),
-  ...blogPaths,
- ]);
+  ...blogPaths.filter(path=>path!=='/blog'), '/blog',
+ ]), ...getArticleSitemap()];
+ return [...new Map(entries.map(entry=>[entry.url,entry])).values()];
 }
