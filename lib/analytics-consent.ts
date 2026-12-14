@@ -5,6 +5,7 @@ type AnalyticsWindow = Window & {
   dataLayer?: unknown[];
   gtag?: (...args: unknown[]) => void;
   metsAnalyticsInitialized?: boolean;
+  metsAnalyticsConfigured?: boolean;
 };
 
 export function readAnalyticsChoice(): AnalyticsChoice | null {
@@ -30,7 +31,14 @@ export function initializeAnalytics(choice: AnalyticsChoice | null) {
   analytics.gtag('set', 'ads_data_redaction', true);
   analytics.gtag('set', 'allow_user_provided_data', false);
   analytics.gtag('js', new Date());
-  analytics.gtag('config', GA_MEASUREMENT_ID, {
+  if (choice === 'granted') configureAnalytics();
+}
+
+function configureAnalytics() {
+  const analytics = window as AnalyticsWindow;
+  if (analytics.metsAnalyticsConfigured) return;
+  analytics.metsAnalyticsConfigured = true;
+  analytics.gtag!('config', GA_MEASUREMENT_ID, {
     allow_google_signals: false, allow_ad_personalization_signals: false,
     allow_user_provided_data: false,
     ...(new URLSearchParams(window.location.search).has('gtm_debug') ||
@@ -55,6 +63,7 @@ export function updateAnalyticsConsent(choice: AnalyticsChoice, persist = true) 
   analytics.gtag!('consent', 'update', {
     analytics_storage: choice, ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
   });
+  if (choice === 'granted') configureAnalytics();
   if (choice === 'denied') clearAnalyticsCookies();
   try { if (persist) localStorage.setItem(ANALYTICS_CONSENT_KEY, JSON.stringify({ version: 1, choice, at: Date.now() })); }
   catch { /* The current choice still applies for this page session. */ }
