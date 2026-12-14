@@ -12,7 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
  const [products, categories, brands] = await Promise.all([getProducts(), getCategories(), getBrands()]);
  const segment = (slug: string) => encodeURIComponent(slug);
  const entries: MetadataRoute.Sitemap = [...sitemapUrls([
-  '/', '/oxygen-concentrator-price-in-nepal', '/products', '/categories', '/brands', '/accessories', '/services',
+  '/', '/oxygen-concentrator-price-in-nepal', '/oxygen-concentrator-rental-in-kathmandu-and-lalitpur', '/products', '/categories', '/brands', '/accessories', '/services',
   '/service-request', '/request-quote', '/about', '/contact',
   ...legalPages.map(([slug]) => '/' + slug),
   ...products.filter(p => p.published && indexable(p) && validSlug(p.slug)).map(p => '/products/' + segment(p.slug)),

@@ -43,7 +43,7 @@ export default function PricePage() {
           <p>Rent a 5-litre oxygen concentrator from METS for</p>
           <div className="rate"><strong>NPR 5,000</strong> / month</div>
           <p>Tell us your location and start date so we can confirm availability and any delivery or deposit costs.</p>
-          <a className="action" href={rental}>Check availability on WhatsApp ↗</a>
+          <a className="action" href={rental}>Check availability on WhatsApp ↗</a><p><a href="/oxygen-concentrator-rental-in-kathmandu-and-lalitpur">Rental costs and booking in Kathmandu and Lalitpur</a></p>
         </div>
         <figure><img fetchPriority="high" src={photo} alt="AirSep VisionAire 5 oxygen concentrator" />
           <figcaption>AirSep VisionAire 5 shown. Rental model may vary.</figcaption>
