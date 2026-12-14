@@ -1,13 +1,18 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import vm from 'node:vm';
+import ts from 'typescript';
 
-const source=await fs.readFile('components/google-analytics.tsx','utf8');
 const id='G-XBKJ65RX80';
-const bootstrap=source.match(/googleAnalyticsBootstrap = `([\s\S]*?)`;/)[1].replace('${GA_MEASUREMENT_ID}',id);
-const context={window:{},Date};vm.createContext(context);
-// Model the browser global scope without executing Google's third-party library.
-context.window=context;vm.runInContext(bootstrap,context);
+const source=await fs.readFile('lib/analytics-consent.ts','utf8');
+const compiled=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
+const storage=new Map(),cookies=[];
+const document={get cookie(){return '_ga=test; _ga_XBKJ65RX80=test; _fbp=preserve';},set cookie(v){cookies.push(v);}};
+const context={exports:{},Date,URLSearchParams,document,location:{hostname:'www.metsnepal.com'},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)}};
+context.window=context;context.location.search='?analytics_debug=1';vm.createContext(context);vm.runInContext(compiled,context);
+const api=context.exports;
+assert.equal(api.readAnalyticsChoice(),null);
+api.initializeAnalytics(null);api.initializeAnalytics(null);
 const commands=context.dataLayer.map(args=>Array.from(args));
 assert.equal(commands[0][0],'consent');
 assert.equal(commands[0][2].analytics_storage,'denied');
@@ -16,11 +21,18 @@ assert.equal(commands.filter(c=>c[0]==='config').length,1);
 assert.equal(commands.find(c=>c[0]==='config')[1],id);
 assert.ok(!commands.some(c=>c[0]==='event'&&c[1]==='page_view'),'No duplicate manual page views');
 assert.equal(commands.find(c=>c[0]==='config')[2].allow_user_provided_data,false);
+assert.equal(commands.find(c=>c[0]==='config')[2].debug_mode,true);
+assert.equal(context[`ga-disable-${id}`],true);
+api.updateAnalyticsConsent('granted');assert.equal(context[`ga-disable-${id}`],false);assert.equal(api.readAnalyticsChoice(),'granted');
+api.updateAnalyticsConsent('denied');assert.equal(context[`ga-disable-${id}`],true);assert.equal(api.readAnalyticsChoice(),'denied');
+assert.ok(cookies.some(c=>c.startsWith('_ga=')));assert.ok(!cookies.some(c=>c.startsWith('_fbp=')),'Meta cookie untouched');
+const persisted=storage.get(api.ANALYTICS_CONSENT_KEY);api.updateAnalyticsConsent('granted',false);assert.equal(storage.get(api.ANALYTICS_CONSENT_KEY),persisted,'Cross-tab updates do not write back');
+storage.set(api.ANALYTICS_CONSENT_KEY,JSON.stringify({version:1,choice:'granted',at:Date.now()-181*86400000}));assert.equal(api.readAnalyticsChoice(),null);
 
 const origin=process.env.AUDIT_ORIGIN||'http://127.0.0.1:3102';
 const sitemap=await fetch(origin+'/sitemap.xml').then(r=>r.text());
 const paths=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathname);
 const results=[];let cursor=0;
-await Promise.all(Array.from({length:5},async()=>{while(cursor<paths.length){const path=paths[cursor++];const r=await fetch(origin+path);const html=await r.text();assert.equal(r.status,200,path);for(const marker of ['mets-ga4-config','mets-ga4-library',id,'analytics_storage'])assert.ok(html.includes(marker),`${path}: missing ${marker}`);assert.ok(!html.includes('gtm.js?id=GTM-5W233CVD'),`${path}: duplicate GTM snippet`);results.push({path,status:r.status,ga4:true});}}));
+await Promise.all(Array.from({length:5},async()=>{while(cursor<paths.length){const path=paths[cursor++];const r=await fetch(origin+path);const html=await r.text();assert.equal(r.status,200,path);for(const marker of ['data-analytics-consent',id,'Analytics preferences'])assert.ok(html.includes(marker),`${path}: missing ${marker}`);assert.ok(!html.includes('gtm.js?id=GTM-5W233CVD'),`${path}: duplicate GTM snippet`);results.push({path,status:r.status,ga4:true});}}));
 await fs.writeFile(`audit/ga4-${origin.includes('localhost')||origin.includes('127.0.0.1')?'local':'live'}.json`,JSON.stringify({origin,date:new Date().toISOString(),pages:results,bootstrap:'passed'},null,2));
-console.log(`PASS: consent before config; one config, no manual duplicate page_view; shared GA4 integration present on ${results.length} public pages.`);
+console.log(`PASS: consent before config; one config; grant/reject/expiry and cross-tab sync; Meta cookies untouched; consent control present on ${results.length} public pages.`);
