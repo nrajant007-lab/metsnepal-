@@ -1,4 +1,5 @@
 import MetaPixel from '@/components/meta-pixel';
+import GoogleAnalytics from '@/components/google-analytics';
 import type { Metadata } from "next";
 import "./globals.css";
 import { Header, Footer } from '@/components/site-shell';
@@ -31,6 +32,6 @@ export default async function RootLayout({ children, }: Readonly<{
     }
     return (<html lang="en">
       <head><link rel="preload" href="/fonts/manrope-latin-v23.woff2" as="font" type="font/woff2" crossOrigin="anonymous"/></head>
-      <body className="antialiased"><MetaPixel /><CompanyProvider value={companyFromContent(content)}><a href="#main" className="sr-only focus:not-sr-only">Skip to content</a><Header company={companyFromContent(content)} />{content.promotion && <div className="notice" style={{ borderRadius: 0, textAlign: 'center' }}>{content.promotion}</div>}<main id="main">{children}</main><Footer categoryData={categories} company={companyFromContent(content)}/><Toaster /></CompanyProvider></body>
+      <body className="antialiased"><MetaPixel /><GoogleAnalytics /><CompanyProvider value={companyFromContent(content)}><a href="#main" className="sr-only focus:not-sr-only">Skip to content</a><Header company={companyFromContent(content)} />{content.promotion && <div className="notice" style={{ borderRadius: 0, textAlign: 'center' }}>{content.promotion}</div>}<main id="main">{children}</main><Footer categoryData={categories} company={companyFromContent(content)}/><Toaster /></CompanyProvider></body>
     </html>);
 }
