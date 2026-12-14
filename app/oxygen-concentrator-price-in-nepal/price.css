@@ -1,0 +1,34 @@
+.mets-price{max-width:1160px;margin:auto;padding:32px 4%;font-size:16px;line-height:1.6;color:#11285b}
+.mets-price *{box-sizing:border-box}
+.mets-price :is(h1,h2,h3,p,figure){margin:0}
+.mets-price :is(article){display:flex;align-items:center;gap:24px}
+.mets-price a{color:inherit;text-decoration:none;font-weight:700}
+.mets-price a:hover,.mets-price p a{text-decoration:underline}
+.mets-price img{display:block;object-fit:contain}
+.mets-price .quote{border:1px solid #bbcadf;padding:9px 16px;border-radius:10px}
+.mets-price #rental{display:grid;grid-template-columns:1.55fr 1fr;gap:6%;align-items:center;padding:5%;border-radius:26px;background:linear-gradient(118deg,#eff6ff,#e0f6f5)}
+.mets-price small{display:block;text-transform:uppercase;letter-spacing:.12em;font-size:12px;color:#086668;font-weight:700}
+.mets-price h1{font-size:clamp(36px,4.4vw,60px);line-height:1.06;letter-spacing:-.05em;margin:16px 0 22px;font-weight:750}
+.mets-price p{color:#405474;max-width:740px;margin:10px 0}
+.mets-price .rate{color:#066868}
+.mets-price strong{font-size:clamp(32px,3.5vw,48px);letter-spacing:-.04em;line-height:1.15}
+.mets-price .action{display:inline-block;color:white;background:#163c90;border-radius:10px;padding:14px 18px;margin-top:12px}
+.mets-price figure{background:white;padding:6%;border-radius:20px;text-align:center}
+.mets-price figure img{width:100%;height:clamp(230px,25vw,350px)}
+.mets-price figcaption{color:#506480;font-size:13px;margin-top:12px}
+.mets-price #purchase,.mets-price .questions{margin:54px auto;max-width:860px}
+.mets-price h2{font-size:clamp(28px,3vw,38px);letter-spacing:-.035em;line-height:1.2;margin:10px 0 16px;font-weight:bold}
+.mets-price article,.mets-price details{border-top:1px solid #d8e3ee;padding:18px 0}
+.mets-price article:first-of-type{margin-top:26px}
+.mets-price h3{font-size:20px;line-height:1.25}
+.mets-price .quote{margin-left:auto;white-space:nowrap;color:#123c91}
+.mets-price summary{cursor:pointer;font-weight:bold;display:list-item}
+@media(max-width:720px){
+.mets-price #rental{grid-template-columns:1fr;gap:22px;padding:26px 6%}
+.mets-price article img{width:54px;height:64px}
+.mets-price h3{font-size:16px}
+.mets-price .quote{padding:7px}
+.mets-price .action{font-size:14px}
+.mets-price figure img{height:190px}
+}
+.mets-price article img{height:80px;width:80px}.mets-price #rental{scroll-margin-top:120px}.mets-price #purchase{scroll-margin-top:120px}@media(max-width:480px){.mets-price article{display:grid;grid-template-columns:60px 1fr;gap:10px}.mets-price article img{width:60px}.mets-price .quote{grid-column:2;margin:0 auto 0 0}}
