@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { PageIntro } from './storefront';
+import { PageIntro } from './page-intro';
 import { companyFromContent } from '@/lib/company';
 
 const sections = [

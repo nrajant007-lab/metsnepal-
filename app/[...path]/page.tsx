@@ -7,7 +7,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Phone, MapPin, MessageCircle, Wrench, CheckCircle2 } from 'lucide-react';
 import { getProducts, getContent, getBrands, getCategories, database, previewCatalog, bundledCatalogOnly } from '@/lib/db';
-import { PageIntro } from '@/components/storefront';
+import { PageIntro } from '@/components/page-intro';
 import loadComponent from 'next/dynamic';
 const CatalogBrowser = loadComponent(() => import('@/components/catalog-browser'));
 import { ContactAside } from '@/components/request-form';

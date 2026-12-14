@@ -6,7 +6,8 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Sheet, SheetTrigger, SheetContent, SheetTitle } from '@/components/ui/sheet';
 import { Slider } from '@/components/ui/slider';
-import { Product, priceOf, currency } from '@/lib/catalog';
+import type {Product} from '@/lib/catalog';
+import {currency,priceOf} from '@/lib/product-pricing';
 import { ProductCard } from './storefront';
 export function Choice({ value, onChange, options, label }: {
     value: string;

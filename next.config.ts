@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 import { resolve } from 'node:path';
 
 const nextConfig: NextConfig = {
+  // Ship the same compiled styles with HTML, avoiding a blocking CSS round trip.
+  experimental: { inlineCss: true },
   // Resolve metadata/route validity before HTTP headers are committed.
   htmlLimitedBots: /.*/,
   poweredByHeader: false,

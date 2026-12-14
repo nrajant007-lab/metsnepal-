@@ -1,0 +1,1 @@
+export const company = { name: 'Multi Equipment Trade and Services Pvt. Ltd.', address: 'Chakupat-10, Lalitpur, Nepal', phone: '01-5268736', call: '+97715268736', whatsapp: '9779841449957', email: 'info@metsnepal.com', gpoBox: '8975', epc: '5222' };

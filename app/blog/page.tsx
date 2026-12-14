@@ -2,7 +2,7 @@ import ResponsiveImage from '@/components/responsive-image';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { BookOpen } from 'lucide-react';
-import { PageIntro } from '@/components/storefront';
+import { PageIntro } from '@/components/page-intro';
 import { getPublishedArticles, formatArticleDate } from '@/lib/blog';
 import { siteOrigin } from '@/lib/catalog';
 import styles from './blog.module.css';

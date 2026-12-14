@@ -1,6 +1,6 @@
 import { isAdmin } from '@/lib/security';
 import { getChatGPTUser, chatGPTSignInPath } from '@/app/chatgpt-auth';
-import { PageIntro } from '@/components/storefront';
+import { PageIntro } from '@/components/page-intro';
 import AdminDashboard from '@/components/admin-dashboard';
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Admin Dashboard', robots: { index: false, follow: false } };

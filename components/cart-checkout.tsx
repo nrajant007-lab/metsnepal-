@@ -7,7 +7,8 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Choice } from './catalog-browser';
 import type { CartView } from '@/lib/cart';
-import { company, currency } from '@/lib/catalog';
+import {company} from '@/lib/company-details';
+import {currency} from '@/lib/product-pricing';
 export function CartSummary({ cart }: {
     cart: CartView;
 }) { return <><h2 style={{ fontSize: 24 }}>Request summary</h2><div className="summary-row"><span>Subtotal</span><strong>{cart.needsQuote ? 'To be quoted' : currency(cart.subtotal)}</strong></div>{cart.needsQuote && cart.subtotal > 0 && <div className="summary-row"><span>Priced items</span><span>{currency(cart.subtotal)}</span></div>}<div className="summary-row"><span>Delivery / shipping</span><span>To be confirmed</span></div><div className="summary-row"><span>Discount</span><span>None applied</span></div><div className="summary-row summary-total"><span>Grand total</span><span>{cart.needsQuote ? 'Request Quote' : currency(cart.subtotal) + ' + delivery'}</span></div><p style={{ fontSize: 13, marginTop: 16 }}>Our team will confirm product availability, final prices and delivery before accepting your order.</p></>; }

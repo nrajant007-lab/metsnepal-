@@ -1,6 +1,6 @@
 'use client';
 import { createContext, useContext } from 'react';
-import { company as defaults } from '@/lib/catalog';
+import { company as defaults } from '@/lib/company-details';
 export type Company = typeof defaults;
 const Context = createContext<Company>(defaults);
 export function CompanyProvider({ value, children }: {
