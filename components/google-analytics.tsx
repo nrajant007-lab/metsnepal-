@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import AdsChoice from './ads-choice';
 import Script from 'next/script';
 import Link from 'next/link';
 import { ANALYTICS_CONSENT_KEY, GA_MEASUREMENT_ID, initializeAnalytics, readAnalyticsChoice, updateAnalyticsConsent, type AnalyticsChoice } from '@/lib/analytics-consent';
@@ -35,7 +36,7 @@ export default function GoogleAnalytics() {
 
   return <>
     {/* Enhanced Measurement handles history changes; do not add manual page_view events. */}
-    {ready && choice === 'granted' && <Script id="mets-ga4-library" strategy="afterInteractive"
+    {ready && choice === 'granted' && !document.querySelector('script[src*="googletagmanager.com/gtag/js"]') && <Script id="mets-ga4-library" strategy="afterInteractive"
       src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`} />}
     <div className={styles.controls} data-analytics-consent={GA_MEASUREMENT_ID}>
       {open && <section className={styles.panel} aria-labelledby="analytics-consent-title">
@@ -49,7 +50,7 @@ export default function GoogleAnalytics() {
         {choice && <button type="button" className={styles.close} onClick={() => { setOpen(false); requestAnimationFrame(() => preferences.current?.focus()); }}>Keep current choice</button>}
       </section>}
       <button ref={preferences} type="button" className={styles.preferences} aria-expanded={open}
-        onClick={() => setOpen(value => !value)}>Analytics preferences</button>
+        onClick={() => setOpen(value => !value)}>Analytics preferences</button>{ready && <AdsChoice hidden={open}/>}
     </div>
     <span className="sr-only" role="status">{message}</span>
   </>;

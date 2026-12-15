@@ -61,7 +61,7 @@ export function updateAnalyticsConsent(choice: AnalyticsChoice, persist = true) 
   const analytics = window as AnalyticsWindow;
   (analytics as unknown as Record<string, unknown>)[`ga-disable-${GA_MEASUREMENT_ID}`] = choice !== 'granted';
   analytics.gtag!('consent', 'update', {
-    analytics_storage: choice, ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+    analytics_storage: choice, ad_personalization: 'denied',
   });
   if (choice === 'granted') configureAnalytics();
   if (choice === 'denied') clearAnalyticsCookies();
