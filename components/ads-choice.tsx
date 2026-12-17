@@ -8,7 +8,7 @@ const labels = {
   whatsapp: 'FdJVCJm098wdEPCSiLJF',
   rental: 'WtFYCJy098wdEPCSiLJF',
 };
-type TagWindow = Window & { dataLayer?: unknown[], gtag?: (...args: unknown[]) => void };
+type TagWindow = Window & { dataLayer?: unknown[], gtag?: (...args: unknown[]) => void, metsLoadAds?: () => void };
 let enabled = false;
 function configure(allow: boolean) {
   if (enabled === allow) return;
@@ -25,18 +25,11 @@ function configure(allow: boolean) {
   if (!allow) return;
   if (fresh) w.gtag('js', new Date());
   // Conversion labels below belong only to the original account.
-  for (const destination of [account, 'AW-18631004716']) {
-    w.gtag('config', destination, {
+  w.metsLoadAds?.();
+  w.gtag('config', account, {
       allow_ad_personalization_signals:false, allow_user_provided_data:false,
       send_page_view:false, page_location:location.origin+'/', page_referrer:''
-    });
-  }
-  if (!document.querySelector('script[src*="googletagmanager.com/gtag/js"]')) {
-    const script = document.createElement('script');
-    script.async = true;
-    script.src = 'https://www.googletagmanager.com/gtag/js?id='+account;
-    document.head.appendChild(script);
-  }
+  });
 }
 function record(action:keyof typeof labels, extra:Record<string,unknown> = {}) {
   if (!enabled) return;

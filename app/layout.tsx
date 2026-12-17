@@ -31,7 +31,26 @@ export default async function RootLayout({ children, }: Readonly<{
         console.error('Company settings temporarily unavailable');
     }
     return (<html lang="en">
-      <head><link rel="preload" href="/fonts/manrope-latin-v23.woff2" as="font" type="font/woff2" crossOrigin="anonymous"/></head>
+      <head>
+        <link rel="preload" href="/fonts/manrope-latin-v23.woff2" as="font" type="font/woff2" crossOrigin="anonymous"/>
+        <script id="mets-ads-loader" dangerouslySetInnerHTML={{__html: `
+          window.metsLoadAds = function () {
+            var gtag = window.gtag;
+            if (!gtag) return;
+            var options = {
+              allow_ad_personalization_signals: false, allow_user_provided_data: false,
+              send_page_view: false, page_location: location.origin + '/', page_referrer: ''
+            };
+            gtag('config', 'AW-18631004716', options);
+            if (!document.querySelector('script[src*="googletagmanager.com/gtag/js"]')) {
+              var script = document.createElement('script');
+              script.async = true;
+              script.src = 'https://www.googletagmanager.com/gtag/js?id=AW-18631004716';
+              document.head.appendChild(script);
+            }
+          };
+        `}}/>
+      </head>
       <body className="antialiased"><MetaPixel /><GoogleAnalytics /><CompanyProvider value={companyFromContent(content)}><a href="#main" className="sr-only focus:not-sr-only">Skip to content</a><Header company={companyFromContent(content)} />{content.promotion && <div className="notice" style={{ borderRadius: 0, textAlign: 'center' }}>{content.promotion}</div>}<main id="main">{children}</main><Footer categoryData={categories} company={companyFromContent(content)}/><Toaster /></CompanyProvider></body>
     </html>);
 }
