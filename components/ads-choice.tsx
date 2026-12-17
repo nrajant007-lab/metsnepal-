@@ -31,12 +31,26 @@ function configure(allow: boolean) {
       send_page_view:false, page_location:location.origin+'/', page_referrer:''
   });
 }
-function record(action:keyof typeof labels, extra:Record<string,unknown> = {}) {
+const campaignLabels = {
+  phone: 'AyK6CLzins4dEKyk-rNF',
+  whatsapp: '6I_6CL_ins4dEKyk-rNF',
+  rental: '3iDzCJPmns4dEKyk-rNF'
+};
+function record(action:keyof typeof labels, transactionId?:string) {
   if (!enabled) return;
-  (window as TagWindow).gtag?.('event','conversion',{
-    send_to:account+'/'+labels[action],value:0,currency:'USD',
-    page_location:location.origin+'/',page_referrer:'', ...extra
-  });
+  const targets = [account+'/'+labels[action]];
+  if (campaignLabels[action]) targets.push('AW-18631004716/'+campaignLabels[action]);
+  for (const send_to of targets) {
+    try {
+      (window as TagWindow).gtag?.('event','conversion',{
+        send_to,value:0,currency:'USD',page_location:location.origin+'/',page_referrer:'',
+        ...(transactionId ? {transaction_id:transactionId} : {})
+      });
+    } catch { /* Measurement must never interrupt successful requests. */ }
+  }
+}
+export function recordRentalQuote(key:string) {
+  record('rental',key);
 }
 function onClick(e:MouseEvent) {
   if (!e.isTrusted || !(e.target instanceof Element)) return;

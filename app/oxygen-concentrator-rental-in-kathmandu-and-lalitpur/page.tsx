@@ -42,7 +42,7 @@ export default function Rental() {
       <h2>Where do you need the concentrator?</h2>
       <p>Choose a city to open a WhatsApp enquiry. Add your nearest landmark, preferred start date and how many months you expect to rent. METS will need to confirm your booking.</p>
       <div className={styles.cities}>{cities.map(city => <a key={city} href={enquiry(city)}>{city} rental enquiry ↗</a>)}</div>
-      <p>Our office is in {company.address}. You can also <a href="/request-quote">request a written quote</a>.</p>
+      <p>Our office is in {company.address}. You can also <a href="/request-quote?product=5-litre%20oxygen%20concentrator%20%28rental%29">request a written rental quote</a>.</p>
       <h2>Monthly rental costs for a 5-litre unit</h2>
       <table><thead><tr><th scope="col">Rental period</th><th scope="col">Rental fee</th></tr></thead>
         <tbody>{[1,2,3].map(n=><tr key={n}><th scope="row">{n} {n===1?'month':'months'}</th><td>{amount(n)}</td></tr>)}</tbody>
