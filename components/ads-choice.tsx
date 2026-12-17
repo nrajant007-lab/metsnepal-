@@ -24,10 +24,13 @@ function configure(allow: boolean) {
   });
   if (!allow) return;
   if (fresh) w.gtag('js', new Date());
-  w.gtag('config', account, {
-    allow_ad_personalization_signals:false, allow_user_provided_data:false,
-    send_page_view:false, page_location:location.origin+'/', page_referrer:''
-  });
+  // Conversion labels below belong only to the original account.
+  for (const destination of [account, 'AW-18631004716']) {
+    w.gtag('config', destination, {
+      allow_ad_personalization_signals:false, allow_user_provided_data:false,
+      send_page_view:false, page_location:location.origin+'/', page_referrer:''
+    });
+  }
   if (!document.querySelector('script[src*="googletagmanager.com/gtag/js"]')) {
     const script = document.createElement('script');
     script.async = true;
